@@ -462,7 +462,7 @@ img {
 /* ===== HERO 3D INTERACTIVE MODEL PORTRAIT ===== */
 .hero-visual {
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
 }
 
@@ -1050,15 +1050,10 @@ body.has-custom-cursor .hero-3d-card.is-dragging {
 @media (max-width: 860px) {
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 2.75rem;
   }
 
   .hero-visual {
-    justify-content: flex-start;
-  }
-
-  .hero-3d-stage {
-    max-width: 280px;
+    display: none;
   }
 
   .about-grid {
@@ -1102,10 +1097,6 @@ body.has-custom-cursor .hero-3d-card.is-dragging {
 
   .hero {
     padding: 7.25rem 0 4rem;
-  }
-
-  .hero-3d-stage {
-    max-width: 245px;
   }
 
   .section {
