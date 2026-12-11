@@ -88,9 +88,9 @@
           <div class="hero-visual">
             <div class="hero-3d-stage" id="hero3dStage">
               <div class="hero-3d-shadow" aria-hidden="true"></div>
-              <div class="hero-3d-card" id="hero3dCard" title="Hover or drag to move">
+              <div class="hero-3d-card" id="hero3dCard">
                 <div class="hero-3d-ring" aria-hidden="true"></div>
-                <img src="hero-3d.jpg" alt="3D stylized portrait of Aryan Gadhwal" class="hero-3d-img" draggable="false">
+                <img src="hero-photo.jpg" alt="Portrait of Aryan Gadhwal" class="hero-3d-img" draggable="false">
                 <div class="hero-3d-glare" aria-hidden="true"></div>
               </div>
             </div>
@@ -162,35 +162,39 @@
           <h2 class="section-title">Selected Projects</h2>
         </div>
 
-        <div class="projects-list">
+        <div class="projects-controls" aria-label="Scroll projects">
+          <button type="button" class="projects-nav-btn" id="projectsPrev" aria-label="Previous projects">←</button>
+          <button type="button" class="projects-nav-btn" id="projectsNext" aria-label="Next projects">→</button>
+        </div>
 
-          <!-- FinScope -->
+        <div class="projects-list" id="projectsList">
+
+          <!-- SwiftChain -->
           <article class="project-row reveal">
-            <div class="project-preview">
-              <img src="finscope.png" alt="FinScope project preview" class="project-preview-img">
+            <div class="project-preview project-preview--placeholder" aria-label="SwiftChain project preview">
+              <div class="project-placeholder-inner">
+                <span class="project-placeholder-kicker">Project Preview</span>
+                <span class="project-placeholder-title">SwiftChain</span>
+              </div>
             </div>
             <div class="project-info">
               <div class="project-topline">
                 <span class="project-badge">Featured</span>
+                <span class="project-label">Personal Project</span>
               </div>
-              <h3>FinScope</h3>
+              <h3>SwiftChain</h3>
               <p>
-                A financial analytics platform providing real-time market insights, portfolio tracking, and AI-driven
-                investment recommendations, built with a focus on speed and clear data visualization.
+                A full-stack delivery orchestration system with order management, automated rider assignment, route
+                optimization, and real-time tracking made for a warehouse in Pretoria (grouped project).
               </p>
               <div class="tag-list">
+                <span>TypeScript</span>
                 <span>Next.js</span>
-                <span>React</span>
-                <span>Node.js</span>
-                <span>MongoDB</span>
-                <span>Chart.js</span>
-                <span>REST API</span>
+                <span>Docker</span>
               </div>
               <div class="project-links">
-                <a href="https://fin-scope-dusky.vercel.app/" target="_blank" rel="noopener noreferrer"
-                  class="link-primary">Live Demo ↗</a>
-                <a href="https://github.com/gadhwal-10/FinScope" target="_blank" rel="noopener noreferrer"
-                  class="link-muted">Source Code</a>
+                <a href="https://github.com/gadhwal-10/SwiftChain" target="_blank" rel="noopener noreferrer"
+                  class="link-primary">Source Code ↗</a>
               </div>
             </div>
           </article>
@@ -221,6 +225,61 @@
             </div>
           </article>
 
+          <!-- Blitz Deutsch -->
+          <article class="project-row reveal">
+            <div class="project-preview project-preview--blitz">
+              <img src="blitz-deutsch.png" alt="Blitz Deutsch logo" class="project-preview-img project-preview-img--logo">
+            </div>
+            <div class="project-info">
+              <h3>Blitz Deutsch</h3>
+              <p>
+                A German vocabulary learning app for A1–B1 learners, used by real learners. Features spaced repetition,
+                flashcards, a 25-question adaptive test, streak tracking, the Wort-Salat word game, and speaking practice
+                using the Web Audio and MediaRecorder APIs.
+              </p>
+              <div class="tag-list">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>Web Audio API</span>
+              </div>
+              <div class="project-links">
+                <a href="https://blitz-deutsch.vercel.app/" target="_blank" rel="noopener noreferrer"
+                  class="link-primary">Live Demo ↗</a>
+                <a href="https://github.com/gadhwal-10/blitz-deutsch" target="_blank" rel="noopener noreferrer"
+                  class="link-muted">Source Code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- FinScope -->
+          <article class="project-row reveal">
+            <div class="project-preview">
+              <img src="finscope.png" alt="FinScope project preview" class="project-preview-img">
+            </div>
+            <div class="project-info">
+              <h3>FinScope</h3>
+              <p>
+                A financial analytics platform providing real-time market insights, portfolio tracking, and AI-driven
+                investment recommendations, built with a focus on speed and clear data visualization.
+              </p>
+              <div class="tag-list">
+                <span>Next.js</span>
+                <span>React</span>
+                <span>Node.js</span>
+                <span>MongoDB</span>
+                <span>Chart.js</span>
+                <span>REST API</span>
+              </div>
+              <div class="project-links">
+                <a href="https://fin-scope-dusky.vercel.app/" target="_blank" rel="noopener noreferrer"
+                  class="link-primary">Live Demo ↗</a>
+                <a href="https://github.com/gadhwal-10/FinScope" target="_blank" rel="noopener noreferrer"
+                  class="link-muted">Source Code</a>
+              </div>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>
@@ -234,6 +293,25 @@
         </div>
 
         <div class="experience-list">
+
+          <article class="experience-item experience-item--current reveal">
+            <div class="experience-meta">
+              <span class="experience-badge">Current</span>
+              <span class="experience-date">Present</span>
+              <span class="experience-company">Dark Bears</span>
+            </div>
+            <div class="experience-details">
+              <h3>Software Developer</h3>
+              <ul>
+                <li>Designing and building full-stack web applications and scalable backend services for production
+                  delivery.</li>
+                <li>Developing clean APIs, database workflows, and responsive user interfaces across active product and
+                  client initiatives.</li>
+                <li>Collaborating across engineering sprints on code quality, performance optimization, and reliable
+                  deployments.</li>
+              </ul>
+            </div>
+          </article>
 
           <article class="experience-item reveal">
             <div class="experience-meta">
