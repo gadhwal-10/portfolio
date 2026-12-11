@@ -191,12 +191,6 @@
       el.addEventListener('mouseenter', () => ring.classList.add('is-hovering'));
       el.addEventListener('mouseleave', () => ring.classList.remove('is-hovering'));
     });
-
-    const card3d = document.getElementById('hero3dCard');
-    if (card3d) {
-      card3d.addEventListener('mouseenter', () => ring.classList.add('is-grab'));
-      card3d.addEventListener('mouseleave', () => ring.classList.remove('is-grab'));
-    }
   }
 
   function initHero3dCard() {
@@ -210,71 +204,53 @@
     const yTo = gsap.quickTo(card, 'y', { duration: 0.35, ease: 'power3.out' });
     const scaleTo = gsap.quickTo(card, 'scale', { duration: 0.35, ease: 'power3.out' });
 
-    let isDragging = false;
-    let startX = 0;
-    let startY = 0;
-
     stage.addEventListener('mousemove', (e) => {
-      if (isDragging) return;
       const rect = stage.getBoundingClientRect();
       const nx = (e.clientX - rect.left) / rect.width - 0.5;
       const ny = (e.clientY - rect.top) / rect.height - 0.5;
 
-      rotXTo(-ny * 22);
-      rotYTo(nx * 22);
-      xTo(nx * 16);
-      yTo(ny * 16);
-      scaleTo(1.03);
+      rotXTo(-ny * 12);
+      rotYTo(nx * 12);
+      xTo(nx * 8);
+      yTo(ny * 8);
+      scaleTo(1.015);
 
       card.style.setProperty('--glare-x', `${(nx + 0.5) * 100}%`);
       card.style.setProperty('--glare-y', `${(ny + 0.5) * 100}%`);
     });
 
     stage.addEventListener('mouseleave', () => {
-      if (isDragging) return;
       rotXTo(0);
       rotYTo(0);
       xTo(0);
       yTo(0);
       scaleTo(1);
     });
+  }
 
-    card.addEventListener('pointerdown', (e) => {
-      isDragging = true;
-      startX = e.clientX;
-      startY = e.clientY;
-      card.classList.add('is-dragging');
-      card.setPointerCapture(e.pointerId);
-      scaleTo(1.05);
-    });
+  function initProjectsScroll() {
+    const list = document.getElementById('projectsList');
+    const prev = document.getElementById('projectsPrev');
+    const next = document.getElementById('projectsNext');
+    if (!list || !prev || !next) return;
 
-    card.addEventListener('pointermove', (e) => {
-      if (!isDragging) return;
-      const dx = Math.max(-72, Math.min(72, e.clientX - startX));
-      const dy = Math.max(-72, Math.min(72, e.clientY - startY));
-      xTo(dx);
-      yTo(dy);
-      rotYTo(dx * 0.25);
-      rotXTo(-dy * 0.25);
-    });
-
-    function endDrag() {
-      if (!isDragging) return;
-      isDragging = false;
-      card.classList.remove('is-dragging');
-      gsap.to(card, {
-        x: 0,
-        y: 0,
-        rotationX: 0,
-        rotationY: 0,
-        scale: 1,
-        duration: 0.85,
-        ease: 'elastic.out(1, 0.5)'
-      });
+    function updateButtons() {
+      const maxScroll = list.scrollWidth - list.clientWidth;
+      prev.disabled = list.scrollLeft <= 2;
+      next.disabled = list.scrollLeft >= maxScroll - 2;
     }
 
-    card.addEventListener('pointerup', endDrag);
-    card.addEventListener('pointercancel', endDrag);
+    function scrollByCard(dir) {
+      const card = list.querySelector('.project-row');
+      const step = card ? card.getBoundingClientRect().width + 24 : 380;
+      list.scrollBy({ left: dir * step, behavior: 'smooth' });
+    }
+
+    prev.addEventListener('click', () => scrollByCard(-1));
+    next.addEventListener('click', () => scrollByCard(1));
+    list.addEventListener('scroll', updateButtons, { passive: true });
+    window.addEventListener('resize', updateButtons);
+    updateButtons();
   }
 
   function runPreloaderAndHero() {
@@ -475,33 +451,16 @@
       }
     });
 
-    document.querySelectorAll('.project-row').forEach((row) => {
-      const img = row.querySelector('.project-preview-img');
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: row,
-          start: 'top 85%',
-          once: true
-        }
-      });
-
-      tl.from(row, {
-        y: 34,
-        opacity: 0,
-        duration: 0.8,
-        ease: 'power3.out'
-      });
-
-      if (img) {
-        tl.from(
-          img,
-          {
-            scale: 1.08,
-            duration: 1,
-            ease: 'power2.out'
-          },
-          '-=0.65'
-        );
+    gsap.from('.project-row', {
+      y: 30,
+      opacity: 0,
+      duration: 0.75,
+      stagger: 0.1,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '.projects-list',
+        start: 'top 85%',
+        once: true
       }
     });
 
@@ -607,5 +566,6 @@
   initSkillMarquees();
   initCustomCursor();
   initHero3dCard();
+  initProjectsScroll();
   runPreloaderAndHero();
 })();
