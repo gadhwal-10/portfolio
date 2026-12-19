@@ -91,10 +91,8 @@ interface GsapStatic {
   delayedCall(delay: number, callback: () => void): GsapTween;
 }
 
-declare global {
-  const gsap: GsapStatic | undefined;
-  const ScrollTrigger: ScrollTriggerStatic | undefined;
-}
+declare const gsap: GsapStatic | undefined;
+declare const ScrollTrigger: ScrollTriggerStatic | undefined;
 
 ((): void => {
   'use strict';
@@ -1288,5 +1286,3 @@ declare global {
   const app = new PortfolioApp(detectCapabilities());
   app.mount();
 })();
-
-export {};
