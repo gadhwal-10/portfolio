@@ -21,11 +21,13 @@
 
 <body>
 
-  <!-- Ambient Mesh Aurora -->
+  <!-- Ambient Mesh Aurora + 3D Parallax Scene & Web Shooter -->
   <div class="ambient-canvas" aria-hidden="true">
     <div class="ambient-orb ambient-orb--1"></div>
     <div class="ambient-orb ambient-orb--2"></div>
     <div class="ambient-orb ambient-orb--3"></div>
+    <canvas class="scene-3d-canvas" id="scene3dCanvas"></canvas>
+    <canvas class="web-shooter-canvas" id="webShooterCanvas"></canvas>
   </div>
 
   <!-- Calligraphy Preloader -->
@@ -401,7 +403,7 @@
           <div class="marquee-row">
             <div class="marquee-track" data-marquee="left">
               <div class="marquee-group">
-                <span class="marquee-item" style="--skill-color: #61DAFB;">
+                <span class="marquee-item" style="--skill-color: #0891B2;">
                   <span class="skill-logo" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                       <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>
@@ -413,7 +415,7 @@
                   <span class="skill-name">React.js</span>
                 </span>
                 <span class="marquee-sep" aria-hidden="true"></span>
-                <span class="marquee-item" style="--skill-color: #FFFFFF;">
+                <span class="marquee-item" style="--skill-color: #17191C;">
                   <span class="skill-logo" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none">
                       <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.6"/>
@@ -424,7 +426,7 @@
                   <span class="skill-name">Next.js</span>
                 </span>
                 <span class="marquee-sep" aria-hidden="true"></span>
-                <span class="marquee-item" style="--skill-color: #61DAFB;">
+                <span class="marquee-item" style="--skill-color: #0891B2;">
                   <span class="skill-logo" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
                       <rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="currentColor" fill-opacity="0.12"/>
@@ -448,7 +450,7 @@
                   <span class="skill-name">TypeScript</span>
                 </span>
                 <span class="marquee-sep" aria-hidden="true"></span>
-                <span class="marquee-item" style="--skill-color: #F7DF1E;">
+                <span class="marquee-item" style="--skill-color: #B88600;">
                   <span class="skill-logo" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none">
                       <rect x="2.5" y="2.5" width="19" height="19" rx="3.5" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.6"/>
@@ -458,7 +460,7 @@
                   <span class="skill-name">JavaScript</span>
                 </span>
                 <span class="marquee-sep" aria-hidden="true"></span>
-                <span class="marquee-item" style="--skill-color: #38BDF8;">
+                <span class="marquee-item" style="--skill-color: #0284C7;">
                   <span class="skill-logo" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="currentColor">
                       <path d="M12 6C9.33 6 7.67 7.33 7 10C8 8.67 9.17 8.17 10.5 8.5C11.26 8.69 11.8 9.24 12.41 9.85C13.38 10.84 14.5 12 17 12C19.67 12 21.33 10.67 22 8C21 9.33 19.83 9.83 18.5 9.5C17.74 9.31 17.2 8.76 16.59 8.15C15.62 7.16 14.5 6 12 6ZM7 12C4.33 12 2.67 13.33 2 16C3 14.67 4.17 14.17 5.5 14.5C6.26 14.69 6.8 15.24 7.41 15.85C8.38 16.84 9.5 18 12 18C14.67 18 16.33 16.67 17 14C16 15.33 14.83 15.83 13.5 15.5C12.74 15.31 12.2 14.76 11.59 14.15C10.62 13.16 9.5 12 7 12Z"/>
@@ -491,7 +493,7 @@
                   <span class="skill-name">HTML5</span>
                 </span>
                 <span class="marquee-sep" aria-hidden="true"></span>
-                <span class="marquee-item" style="--skill-color: #3899FF;">
+                <span class="marquee-item" style="--skill-color: #2563EB;">
                   <span class="skill-logo" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
                       <path d="M4 3H20L18.5 18.8L12 21L5.5 18.8L4 3Z" fill="currentColor" fill-opacity="0.14"/>
@@ -518,7 +520,7 @@
                   <span class="skill-name">Node.js</span>
                 </span>
                 <span class="marquee-sep" aria-hidden="true"></span>
-                <span class="marquee-item" style="--skill-color: #E2E8F0;">
+                <span class="marquee-item" style="--skill-color: #17191C;">
                   <span class="skill-logo" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M4.5 13.2C4.5 9.8 6.8 7.5 9.8 7.5C12.5 7.5 14.4 9.6 14.4 12.2H4.7C5 15 7 16.7 9.9 16.7C11.6 16.7 13 16 13.8 15"/>
@@ -550,7 +552,7 @@
                   <span class="skill-name">PostgreSQL</span>
                 </span>
                 <span class="marquee-sep" aria-hidden="true"></span>
-                <span class="marquee-item" style="--skill-color: #3ECF8E;">
+                <span class="marquee-item" style="--skill-color: #0F9D68;">
                   <span class="skill-logo" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
                       <path d="M13.3 21.2C12.8 21.8 11.8 21.5 11.8 20.7V13.8H18.4C19.5 13.8 20.1 12.5 19.4 11.6L10.7 2.8C10.2 2.2 11.2 2.5 11.2 3.3V10.2H4.6C3.5 10.2 2.9 11.5 3.6 12.4L13.3 21.2Z" fill="currentColor" fill-opacity="0.22"/>
@@ -559,7 +561,7 @@
                   <span class="skill-name">Supabase</span>
                 </span>
                 <span class="marquee-sep" aria-hidden="true"></span>
-                <span class="marquee-item" style="--skill-color: #60A5FA;">
+                <span class="marquee-item" style="--skill-color: #2563EB;">
                   <span class="skill-logo" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
                       <path d="M4.5 17.5L12.8 3.5L19.5 18.8L10.2 21L4.5 17.5Z" fill="currentColor" fill-opacity="0.14"/>
@@ -569,7 +571,7 @@
                   <span class="skill-name">Prisma</span>
                 </span>
                 <span class="marquee-sep" aria-hidden="true"></span>
-                <span class="marquee-item" style="--skill-color: #38BDF8;">
+                <span class="marquee-item" style="--skill-color: #0284C7;">
                   <span class="skill-logo" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M7.5 8L3.5 12L7.5 16"/>
@@ -600,7 +602,7 @@
                   <span class="skill-name">Git &amp; GitHub</span>
                 </span>
                 <span class="marquee-sep" aria-hidden="true"></span>
-                <span class="marquee-item" style="--skill-color: #FFFFFF;">
+                <span class="marquee-item" style="--skill-color: #17191C;">
                   <span class="skill-logo" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="currentColor">
                       <polygon points="12,4 21,19.5 3,19.5"/>
@@ -609,7 +611,7 @@
                   <span class="skill-name">Vercel</span>
                 </span>
                 <span class="marquee-sep" aria-hidden="true"></span>
-                <span class="marquee-item" style="--skill-color: #FFCA28;">
+                <span class="marquee-item" style="--skill-color: #D97706;">
                   <span class="skill-logo" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
                       <path d="M5.5 17.5L8 4.5L11.5 11.2L15.2 6.8L18.5 17.5L12 21L5.5 17.5Z" fill="currentColor" fill-opacity="0.18"/>
@@ -628,7 +630,7 @@
                   <span class="skill-name">MongoDB Compass</span>
                 </span>
                 <span class="marquee-sep" aria-hidden="true"></span>
-                <span class="marquee-item" style="--skill-color: #00ED64;">
+                <span class="marquee-item" style="--skill-color: #00873D;">
                   <span class="skill-logo" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
                       <circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.12"/>
@@ -659,7 +661,7 @@
                   <span class="skill-name">VS Code</span>
                 </span>
                 <span class="marquee-sep" aria-hidden="true"></span>
-                <span class="marquee-item" style="--skill-color: #FF6C37;">
+                <span class="marquee-item" style="--skill-color: #E84F1E;">
                   <span class="skill-logo" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
                       <circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.15"/>
